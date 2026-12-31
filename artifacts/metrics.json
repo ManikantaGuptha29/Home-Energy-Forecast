@@ -1,0 +1,147 @@
+{
+  "dataset": "UCI 374, Luis Candanedo (2017), CC BY 4.0",
+  "csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "grid": {
+    "slots": 19735,
+    "missing": 0,
+    "first": "2016-01-11 17:00:00",
+    "last": "2016-05-27 18:00:00"
+  },
+  "seed": 42,
+  "python": "3.13.9",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2"
+  },
+  "features": [
+    "current_10m_wh",
+    "lag_10m_wh",
+    "lag_20m_wh",
+    "lag_1h_wh",
+    "lag_24h_wh",
+    "last_hour_wh",
+    "previous_hour_wh",
+    "peak_10m_last_hour_wh",
+    "last_3h_wh",
+    "last_24h_wh",
+    "same_hour_yesterday_wh",
+    "time_sin",
+    "time_cos",
+    "weekend"
+  ],
+  "target": "Sum Appliances in Wh at t+10, +20, +30, +40, +50, +60 minutes",
+  "cutoffs": {
+    "validation": "2016-04-16 00:00:00",
+    "test": "2016-05-07 00:00:00"
+  },
+  "complete_examples": 19585,
+  "purged_origins": [
+    "2016-04-15 23:00:00",
+    "2016-04-15 23:10:00",
+    "2016-04-15 23:20:00",
+    "2016-04-15 23:30:00",
+    "2016-04-15 23:40:00",
+    "2016-04-15 23:50:00",
+    "2016-05-06 23:00:00",
+    "2016-05-06 23:10:00",
+    "2016-05-06 23:20:00",
+    "2016-05-06 23:30:00",
+    "2016-05-06 23:40:00",
+    "2016-05-06 23:50:00"
+  ],
+  "splits": {
+    "train": {
+      "origins": 13572,
+      "first_origin": "2016-01-12 17:00:00",
+      "last_origin": "2016-04-15 22:50:00",
+      "first_target_reading": "2016-01-12 17:10:00",
+      "last_target_reading": "2016-04-15 23:50:00"
+    },
+    "validation": {
+      "origins": 3018,
+      "first_origin": "2016-04-16 00:00:00",
+      "last_origin": "2016-05-06 22:50:00",
+      "first_target_reading": "2016-04-16 00:10:00",
+      "last_target_reading": "2016-05-06 23:50:00"
+    },
+    "test": {
+      "origins": 2983,
+      "first_origin": "2016-05-07 00:00:00",
+      "last_origin": "2016-05-27 17:00:00",
+      "first_target_reading": "2016-05-07 00:10:00",
+      "last_target_reading": "2016-05-27 18:00:00"
+    }
+  },
+  "selection": "Minimum validation MAE, then RMSE, then candidate order",
+  "validation_candidates": [
+    {
+      "loss": "squared_error",
+      "max_leaf_nodes": 7,
+      "mae_wh": 186.55141395323767,
+      "rmse_wh": 326.6325936689571
+    },
+    {
+      "loss": "squared_error",
+      "max_leaf_nodes": 15,
+      "mae_wh": 187.43321193656246,
+      "rmse_wh": 327.64213048642085
+    },
+    {
+      "loss": "absolute_error",
+      "max_leaf_nodes": 7,
+      "mae_wh": 168.96682847661674,
+      "rmse_wh": 338.98798023135663
+    },
+    {
+      "loss": "absolute_error",
+      "max_leaf_nodes": 15,
+      "mae_wh": 169.30968116718665,
+      "rmse_wh": 334.8345635155629
+    }
+  ],
+  "selected": {
+    "categorical_features": "from_dtype",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.07,
+    "loss": "absolute_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 100,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 40,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation": {
+    "baseline": {
+      "mae_wh": 231.29224652087476,
+      "rmse_wh": 429.3499177694902
+    },
+    "model": {
+      "mae_wh": 168.96682847661674,
+      "rmse_wh": 338.98798023135663
+    }
+  },
+  "test": {
+    "baseline": {
+      "mae_wh": 193.36909151860544,
+      "rmse_wh": 374.57594752282415
+    },
+    "model": {
+      "mae_wh": 152.00281770953725,
+      "rmse_wh": 312.729815021516
+    }
+  }
+}
